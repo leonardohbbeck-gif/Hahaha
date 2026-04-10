@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Navalha • Barbearia Premium</title>
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0d0d0d;
+            color: #f5f5f5;
+            line-height: 1.5;
+        }
+
+        /* Cores e identidade visual */
+        :root {
+            --gold: #c9a44b;
+            --dark: #0d0d0d;
+            --darker: #080808;
+            --light: #f0f0f0;
+            --gray: #a0a0a0;
+        }
+
+        /* Navegação fixa no topo */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(8, 8, 8, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--light);
+        }
+
+        /* Seções padrão */
+        section {
+            padding: 100px 5% 60px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid #1e1e1e;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        h2 span {
+            color: var(--gold);
+        }
+
+        .subtitle {
+            color: var(--gray);
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+            max-width: 700px;
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-block;
+            background: transparent;
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            padding: 14px 34px;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+            border: 1.5px solid var(--gold);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        /* Home (Hero) */
+        #home {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1503951914875-3475c4b4e9b2?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center 30%;
+            text-align: center;
+            align-items: center;
+        }
+
+        #home h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        #home h1 span {
+            color: var(--gold);
+        }
+
+        #home p {
+            font-size: 1.3rem;
+            color: #ddd;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Serviços */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background: #141414;
+            padding: 35px 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #262626;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+        }
+
+        .service-card i {
+            font-size: 3.2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* Equipe / Barbeiros */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .barber-card {
+            background: #141414;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #262626;
+            text-align: center;
+            padding-bottom: 25px;
+        }
+
+        .barber-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            filter: grayscale(30%);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .barber-card h3 {
+            margin-top: 20px;
+            font-size: 1.5rem;
+        }
+
+        .barber-card p {
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        /* Galeria */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 10px;
+            height: 220px;
+            border: 1px solid #2a2a2a;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Contato / Agendamento */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: #141414;
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid #262626;
+        }
+
+        .contact-info i {
+            color: var(--gold);
+            margin-right: 15px;
+            width: 25px;
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .map-placeholder {
+            background: #1e1e1e;
+            height: 100%;
+            min-height: 250px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed var(--gold);
+            color: var(--gray);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            z-index: 999;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background: #1da851;
+            transform: scale(1.08);
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 30px 5%;
+            background: #050505;
+            color: #777;
+            border-top: 1px solid #222;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: #0a0a0a;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                width: 100%;
+                padding: 25px;
+                text-align: center;
+                border-bottom: 1px solid #333;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            #home h1 {
+                font-size: 3rem;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 80px 5% 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons .btn {
+                display: block;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegação -->
+    <nav>
+        <div class="logo">NAVALHA <span>✦</span></div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#barbeiros">Equipe</a>
+            <a href="#galeria">Galeria</a>
+            <a href="#contato">Contato</a>
+        </div>
+    </nav>
+
+    <!-- HOME -->
+    <section id="home">
+        <div class="container">
+            <h1>ESTILO É <span>ATITUDE</span></h1>
+            <p>A barbearia que resgata a tradição com técnicas modernas.<br>Agende seu horário e viva a experiência premium.</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20agendar%20um%20horário." target="_blank" class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i> AGENDAR AGORA
+                </a>
+                <a href="#servicos" class="btn btn-outline">CONHEÇA NOSSOS CORTES</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos">
+        <div class="container">
+            <h2>NOSSOS <span>SERVIÇOS</span></h2>
+            <p class="subtitle">Cortes clássicos, modernos e acabamentos impecáveis. Escolha o seu ritual.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-cut"></i>
+                    <h3>Corte Degradê</h3>
+                    <p>Técnica navalhada com fade perfeito e acabamento premium.</p>
+                    <div class="price">R$ 55</div>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-beard"></i>
+                    <h3>Barba Completa</h3>
+                    <p>Desenho, toalha quente e óleos essenciais para hidratação.</p>
+                    <div class="price">R$ 40</div>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Corte + Barba</h3>
+                    <p>Combo executivo com direito a cerveja artesanal cortesia.</p>
+                    <div class="price">R$ 85</div>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-spa"></i>
+                    <h3>Tratamento Capilar</h3>
+                    <p>Hidratação profunda, selagem e finalização para todos os tipos.</p>
+                    <div class="price">R$ 35</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BARBEIROS / EQUIPE -->
+    <section id="barbeiros">
+        <div class="container">
+            <h2>NOSSOS <span>MESTRES</span></h2>
+            <p class="subtitle">Profissionais experientes e apaixonados pelo que fazem.</p>
+            <div class="team-grid">
+                <div class="barber-card">
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=2070&auto=format&fit=crop" alt="Barbeiro 1">
+                    <h3>Ricardo Alves</h3>
+                    <p>Especialista em Fade</p>
+                </div>
+                <div class="barber-card">
+                    <img src="https://images.unsplash.com/photo-1534297635766-a262cdcb1ee4?q=80&w=2070&auto=format&fit=crop" alt="Barbeiro 2">
+                    <h3>Marcos Lima</h3>
+                    <p>Barbaterapia</p>
+                </div>
+                <div class="barber-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop" alt="Barbeiro 3">
+                    <h3>André Santos</h3>
+                    <p>Cortes Clássicos</p>
+                </div>
+                <div class="barber-card">
+                    <img src="https://images.unsplash.com/photo-1618077360395-f3068be8e001?q=80&w=2080&auto=format&fit=crop" alt="Barbeiro 4">
+                    <h3>Lucas Mendes</h3>
+                    <p>Visagismo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria">
+        <div class="container">
+            <h2><span>GALERIA</span> DE ESTILOS</h2>
+            <p class="subtitle">Alguns dos nossos trabalhos recentes.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=1974&auto=format&fit=crop" alt="Corte degradê">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1622296089863-eb7fc5303c8a?q=80&w=2070&auto=format&fit=crop" alt="Barba desenhada">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1596728325488-58c15f1b3c6b?q=80&w=1974&auto=format&fit=crop" alt="Corte social">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517832606296-d6ce2c80f9d9?q=80&w=1974&auto=format&fit=crop" alt="Ambiente barbearia">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+   
